@@ -1,0 +1,6 @@
+/target
+**.vsix
+.DS_Store
+.idea
+.vscode
+.direnv
