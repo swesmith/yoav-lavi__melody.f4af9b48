@@ -138,24 +138,6 @@ fn transform_range(range: &Range) -> String {
 fn transform_symbol(symbol: &Symbol) -> String {
     let transformed_symbol = if symbol.negative {
         match symbol.kind {
-            SymbolKind::Space => "[^ ]",
-            SymbolKind::Newline => "[^\\n]",
-            SymbolKind::Vertical => "[^\\v]",
-            SymbolKind::Return => "[^\\r]",
-            SymbolKind::Tab => "[^\\t]",
-            SymbolKind::Null => "[^\\0]",
-            SymbolKind::Whitespace => "\\S",
-            SymbolKind::Alphabetic => "[^a-zA-Z]",
-            SymbolKind::Alphanumeric => "[^a-zA-Z0-9]",
-            SymbolKind::Char => "[^.]",
-            SymbolKind::Digit => "\\D",
-            SymbolKind::Word => "\\W",
-            SymbolKind::Feed => "[^\\f]",
-            SymbolKind::Backspace => "[^\\b]",
-            SymbolKind::Boundary => "\\B",
-        }
-    } else {
-        match symbol.kind {
             SymbolKind::Space => " ",
             SymbolKind::Newline => "\\n",
             SymbolKind::Vertical => "\\v",
@@ -171,6 +153,24 @@ fn transform_symbol(symbol: &Symbol) -> String {
             SymbolKind::Feed => "\\f",
             SymbolKind::Backspace => "[\\b]",
             SymbolKind::Boundary => "\\b",
+        }
+    } else {
+        match symbol.kind {
+            SymbolKind::Space => "[^ ]",
+            SymbolKind::Newline => "[^\\n]",
+            SymbolKind::Vertical => "[^\\v]",
+            SymbolKind::Return => "[^\\r]",
+            SymbolKind::Tab => "[^\\t]",
+            SymbolKind::Null => "[^\\0]",
+            SymbolKind::Whitespace => "\\S",
+            SymbolKind::Alphabetic => "[^a-zA-Z]",
+            SymbolKind::Alphanumeric => "[^a-zA-Z0-9]",
+            SymbolKind::Char => "[^.]",
+            SymbolKind::Digit => "\\D",
+            SymbolKind::Word => "\\W",
+            SymbolKind::Feed => "[^\\f]",
+            SymbolKind::Backspace => "[^\\b]",
+            SymbolKind::Boundary => "\\B",
         }
     };
 
