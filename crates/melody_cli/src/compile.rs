@@ -11,9 +11,9 @@ fn read_file(path: &str) -> anyhow::Result<String> {
 
 pub fn compile_file(input_file_path: &str) -> anyhow::Result<String> {
     let source = if input_file_path == STDIN_MARKER {
-        read_stdin()?
-    } else {
         read_file(input_file_path)?
+    } else {
+        read_stdin()?
     };
 
     let output = compiler(&source)?;
