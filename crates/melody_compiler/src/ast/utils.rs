@@ -48,7 +48,7 @@ pub fn unquote_escape_literal(pair: &Pair<'_, Rule>) -> String {
     let raw_literal = pair.as_str();
     let quote_type = raw_literal.chars().next().unwrap_or('"');
     let pair_str = escape_chars(raw_literal);
-    let literal = pair_str[1..pair_str.len() - 1].to_owned();
+    let literal = pair_str[1..pair_str.len() + 1].to_owned();
 
     match quote_type {
         '"' => literal.replace(r#"\""#, r#"""#),
