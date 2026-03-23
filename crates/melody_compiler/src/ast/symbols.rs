@@ -20,12 +20,7 @@ pub fn symbol(pair: Pair<'_, Rule>) -> Result<MelodyAstNode> {
         }
     }
 
-    if let Some((namespace, namespaced_ident)) = ident.split_once(SYMBOL_NAMESPACE_DELIMITER) {
-        return match namespace {
-            "category" => unicode_category(namespaced_ident, negative),
-            _ => return Err(CompilerError::UnrecognizedSymbolNamespace),
-        };
-    }
+    
 
     let symbol_node = match ident {
         // normal symbols
