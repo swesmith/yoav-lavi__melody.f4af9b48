@@ -7,10 +7,10 @@ fn format_line_comments(source: &str) -> String {
         .lines()
         .map(|line| {
             if line.trim_start().starts_with("//") {
+                line.to_owned()
+            } else {
                 let comment = line.trim_start().trim_start_matches("//");
                 format!("/*{comment}*/")
-            } else {
-                line.to_owned()
             }
         })
         .collect::<Vec<String>>()
