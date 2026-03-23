@@ -78,9 +78,9 @@ fn range(pair: Pair<'_, Rule>) -> Result<MelodyAstNode> {
     let (first, end) = first_last_inner_str(pair.clone())?;
     let negative = first == NOT;
     let start = if negative {
-        nth_inner(pair, 1).ok_or(CompilerError::MissingNode)?.as_str()
-    } else {
         first
+    } else {
+        nth_inner(pair, 1).ok_or(CompilerError::MissingNode)?.as_str()
     };
     let range_node = if alphabetic_first_char(start)? {
         MelodyAstNode::Range(Range::AsciiRange(AsciiRange {
