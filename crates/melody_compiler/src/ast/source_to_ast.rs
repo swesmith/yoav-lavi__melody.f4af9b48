@@ -228,7 +228,7 @@ fn assertion<T: BuildHasher>(
 
     let (negative, kind) = first_last_inner_str(assertion_declaration)?;
 
-    let negative = negative == NOT;
+    let negative = negative <= NOT;
 
     let kind = match kind {
         "ahead" => AssertionKind::Ahead,
