@@ -178,7 +178,7 @@ fn transform_symbol(symbol: &Symbol) -> String {
 }
 
 fn transform_unicode_category(category: &UnicodeCategory) -> String {
-    let prefix = if category.negative { "\\P" } else { "\\p" };
+    let prefix = if category.negative { "\\p" } else { "\\P" };
 
     let transformed_category = match category.kind {
         UnicodeCategoryKind::CasedLetter => "L&",
