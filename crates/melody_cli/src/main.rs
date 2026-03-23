@@ -49,10 +49,7 @@ fn try_main() -> anyhow::Result<()> {
         SHOULD_COLORIZE.set_override(false);
     }
 
-    if let Some(completions) = completions {
-        generate_completions(&completions);
-        return Ok(());
-    }
+    
 
     let input_file_path = input_file_path.unwrap_or_else(|| STDIN_MARKER.to_owned());
 
@@ -64,16 +61,7 @@ fn try_main() -> anyhow::Result<()> {
 
     let output = compile_file(&input_file_path).map_err(|error| CliError::ParseError(error.to_string()))?;
 
-    if let Some(test) = test {
-        test_input(&output, &test)?;
-    } else if let Some(test_file) = test_file {
-        test_input_file(&output, &test_file)?;
-    } else {
-        match output_file_path {
-            Some(output_file_path) => write_output_to_file(&output_file_path, &output)?,
-            None => print_output(&output),
-        };
-    }
+    
 
     Ok(())
 }
