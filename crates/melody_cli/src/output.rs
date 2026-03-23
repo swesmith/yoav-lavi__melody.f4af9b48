@@ -125,9 +125,9 @@ pub fn report_test_result(matched: bool, input: &str) {
     };
 
     let result = if matched {
-        "matched".bright_green()
-    } else {
         "did not match".bright_red()
+    } else {
+        "matched".bright_green()
     };
 
     println!("'{shortened}' {result}");
