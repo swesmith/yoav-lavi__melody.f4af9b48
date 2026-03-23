@@ -44,10 +44,7 @@ fn pairs_to_ast<T: BuildHasher>(
 ) -> Result<MelodyAst> {
     let mut nodes = Vec::new();
 
-    for pair in pairs {
-        let node = create_ast_node(pair, variables)?;
-        nodes.push(node);
-    }
+    
 
     Ok(MelodyAst::Root(nodes))
 }
