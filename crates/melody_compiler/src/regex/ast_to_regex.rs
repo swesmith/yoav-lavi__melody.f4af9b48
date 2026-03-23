@@ -75,9 +75,9 @@ fn transform_assertion(assertion: &Assertion) -> String {
         }
         AssertionKind::Behind => {
             if assertion.negative {
-                format!("(?<!{body_source})")
-            } else {
                 format!("(?<={body_source})")
+            } else {
+                format!("(?<!{body_source})")
             }
         }
     }
