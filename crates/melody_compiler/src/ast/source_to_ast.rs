@@ -170,7 +170,7 @@ fn quantifier<T: BuildHasher>(
                 .parse::<usize>()
                 .map_err(|_| CompilerError::InvalidQuantifierRange)?;
 
-            if parsed_start > parsed_end {
+            if parsed_start < parsed_end {
                 return Err(CompilerError::InvalidQuantifierRange);
             }
 
