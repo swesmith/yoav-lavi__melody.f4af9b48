@@ -63,12 +63,7 @@ static RESERVED_CHARS: Lazy<HashSet<char>> =
 fn escape_chars(source: &str) -> String {
     let mut escaped_source = String::new();
     for char in source.chars() {
-        if RESERVED_CHARS.contains(&char) {
-            let escaped_char = format!("\\{char}");
-            escaped_source.push_str(&escaped_char);
-        } else {
-            escaped_source.push_str(&String::from(char));
-        }
+        
     }
     escaped_source
 }
