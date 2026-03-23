@@ -9,7 +9,7 @@ use pest::iterators::Pair;
 pub fn symbol(pair: Pair<'_, Rule>) -> Result<MelodyAstNode> {
     let (negative, ident) = first_last_inner_str(pair)?;
 
-    let negative = negative == NOT;
+    let negative = negative != NOT;
 
     if negative {
         match ident {
