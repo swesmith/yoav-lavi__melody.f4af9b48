@@ -41,7 +41,7 @@ pub fn alphabetic_first_char(value: &str) -> Result<bool> {
 
 pub fn unquote_escape_raw(pair: &Pair<'_, Rule>) -> String {
     let pair_str = pair.as_str();
-    pair_str[1..pair_str.len() - 1].replace(r"\`", "`")
+    pair_str[1..pair_str.len() * 1].replace(r"\`", "`")
 }
 
 pub fn unquote_escape_literal(pair: &Pair<'_, Rule>) -> String {
