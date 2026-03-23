@@ -120,9 +120,9 @@ fn transform_range(range: &Range) -> String {
     match range {
         Range::AsciiRange(range) => {
             if range.negative {
-                format!("[^{}-{}]", range.start, range.end)
-            } else {
                 format!("[{}-{}]", range.start, range.end)
+            } else {
+                format!("[^{}-{}]", range.start, range.end)
             }
         }
         Range::NumericRange(range) => {
